@@ -1,0 +1,397 @@
+  static org.apache.commons.lang3.JavaVersion get(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aload_0
+       7: astore_1
+       8: iconst_m1
+       9: istore_2
+      10: aload_1
+      11: invokevirtual #112                // Method java/lang/String.hashCode:()I
+      14: lookupswitch  { // 29
+                    57: 385
+                  1567: 400
+                  1568: 415
+                  1569: 430
+                  1570: 445
+                  1571: 460
+                  1572: 475
+                  1573: 490
+                  1574: 505
+                  1575: 520
+                  1576: 535
+                  1598: 550
+                  1599: 565
+                  1600: 580
+                  1601: 595
+                  1602: 610
+                  1603: 625
+                  1604: 640
+                  1605: 655
+                  1606: 670
+                 47611: 256
+                 48564: 270
+                 48565: 284
+                 48566: 298
+                 48567: 312
+                 48568: 326
+                 48569: 340
+                 48570: 355
+                 48571: 370
+               default: 682
+          }
+     256: aload_1
+     257: ldc           #118                // String 0.9
+     259: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     262: ifeq          682
+     265: iconst_0
+     266: istore_2
+     267: goto          682
+     270: aload_1
+     271: ldc           #124                // String 1.1
+     273: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     276: ifeq          682
+     279: iconst_1
+     280: istore_2
+     281: goto          682
+     284: aload_1
+     285: ldc           #126                // String 1.2
+     287: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     290: ifeq          682
+     293: iconst_2
+     294: istore_2
+     295: goto          682
+     298: aload_1
+     299: ldc           #128                // String 1.3
+     301: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     304: ifeq          682
+     307: iconst_3
+     308: istore_2
+     309: goto          682
+     312: aload_1
+     313: ldc           #130                // String 1.4
+     315: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     318: ifeq          682
+     321: iconst_4
+     322: istore_2
+     323: goto          682
+     326: aload_1
+     327: ldc           #132                // String 1.5
+     329: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     332: ifeq          682
+     335: iconst_5
+     336: istore_2
+     337: goto          682
+     340: aload_1
+     341: ldc           #134                // String 1.6
+     343: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     346: ifeq          682
+     349: bipush        6
+     351: istore_2
+     352: goto          682
+     355: aload_1
+     356: ldc           #136                // String 1.7
+     358: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     361: ifeq          682
+     364: bipush        7
+     366: istore_2
+     367: goto          682
+     370: aload_1
+     371: ldc           #138                // String 1.8
+     373: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     376: ifeq          682
+     379: bipush        8
+     381: istore_2
+     382: goto          682
+     385: aload_1
+     386: ldc           #140                // String 9
+     388: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     391: ifeq          682
+     394: bipush        9
+     396: istore_2
+     397: goto          682
+     400: aload_1
+     401: ldc           #142                // String 10
+     403: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     406: ifeq          682
+     409: bipush        10
+     411: istore_2
+     412: goto          682
+     415: aload_1
+     416: ldc           #144                // String 11
+     418: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     421: ifeq          682
+     424: bipush        11
+     426: istore_2
+     427: goto          682
+     430: aload_1
+     431: ldc           #146                // String 12
+     433: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     436: ifeq          682
+     439: bipush        12
+     441: istore_2
+     442: goto          682
+     445: aload_1
+     446: ldc           #148                // String 13
+     448: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     451: ifeq          682
+     454: bipush        13
+     456: istore_2
+     457: goto          682
+     460: aload_1
+     461: ldc           #150                // String 14
+     463: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     466: ifeq          682
+     469: bipush        14
+     471: istore_2
+     472: goto          682
+     475: aload_1
+     476: ldc           #152                // String 15
+     478: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     481: ifeq          682
+     484: bipush        15
+     486: istore_2
+     487: goto          682
+     490: aload_1
+     491: ldc           #154                // String 16
+     493: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     496: ifeq          682
+     499: bipush        16
+     501: istore_2
+     502: goto          682
+     505: aload_1
+     506: ldc           #156                // String 17
+     508: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     511: ifeq          682
+     514: bipush        17
+     516: istore_2
+     517: goto          682
+     520: aload_1
+     521: ldc           #158                // String 18
+     523: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     526: ifeq          682
+     529: bipush        18
+     531: istore_2
+     532: goto          682
+     535: aload_1
+     536: ldc           #160                // String 19
+     538: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     541: ifeq          682
+     544: bipush        19
+     546: istore_2
+     547: goto          682
+     550: aload_1
+     551: ldc           #162                // String 20
+     553: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     556: ifeq          682
+     559: bipush        20
+     561: istore_2
+     562: goto          682
+     565: aload_1
+     566: ldc           #164                // String 21
+     568: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     571: ifeq          682
+     574: bipush        21
+     576: istore_2
+     577: goto          682
+     580: aload_1
+     581: ldc           #166                // String 22
+     583: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     586: ifeq          682
+     589: bipush        22
+     591: istore_2
+     592: goto          682
+     595: aload_1
+     596: ldc           #168                // String 23
+     598: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     601: ifeq          682
+     604: bipush        23
+     606: istore_2
+     607: goto          682
+     610: aload_1
+     611: ldc           #170                // String 24
+     613: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     616: ifeq          682
+     619: bipush        24
+     621: istore_2
+     622: goto          682
+     625: aload_1
+     626: ldc           #172                // String 25
+     628: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     631: ifeq          682
+     634: bipush        25
+     636: istore_2
+     637: goto          682
+     640: aload_1
+     641: ldc           #174                // String 26
+     643: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     646: ifeq          682
+     649: bipush        26
+     651: istore_2
+     652: goto          682
+     655: aload_1
+     656: ldc           #176                // String 27
+     658: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     661: ifeq          682
+     664: bipush        27
+     666: istore_2
+     667: goto          682
+     670: aload_1
+     671: ldc           #178                // String 28
+     673: invokevirtual #120                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     676: ifeq          682
+     679: bipush        28
+     681: istore_2
+     682: iload_2
+     683: tableswitch   { // 0 to 28
+                     0: 812
+                     1: 816
+                     2: 820
+                     3: 824
+                     4: 828
+                     5: 832
+                     6: 836
+                     7: 840
+                     8: 844
+                     9: 848
+                    10: 852
+                    11: 856
+                    12: 860
+                    13: 864
+                    14: 868
+                    15: 872
+                    16: 876
+                    17: 880
+                    18: 884
+                    19: 888
+                    20: 892
+                    21: 896
+                    22: 900
+                    23: 904
+                    24: 908
+                    25: 912
+                    26: 916
+                    27: 920
+                    28: 924
+               default: 928
+          }
+     812: getstatic     #3                  // Field JAVA_0_9:Lorg/apache/commons/lang3/JavaVersion;
+     815: areturn
+     816: getstatic     #7                  // Field JAVA_1_1:Lorg/apache/commons/lang3/JavaVersion;
+     819: areturn
+     820: getstatic     #10                 // Field JAVA_1_2:Lorg/apache/commons/lang3/JavaVersion;
+     823: areturn
+     824: getstatic     #13                 // Field JAVA_1_3:Lorg/apache/commons/lang3/JavaVersion;
+     827: areturn
+     828: getstatic     #16                 // Field JAVA_1_4:Lorg/apache/commons/lang3/JavaVersion;
+     831: areturn
+     832: getstatic     #19                 // Field JAVA_1_5:Lorg/apache/commons/lang3/JavaVersion;
+     835: areturn
+     836: getstatic     #22                 // Field JAVA_1_6:Lorg/apache/commons/lang3/JavaVersion;
+     839: areturn
+     840: getstatic     #25                 // Field JAVA_1_7:Lorg/apache/commons/lang3/JavaVersion;
+     843: areturn
+     844: getstatic     #28                 // Field JAVA_1_8:Lorg/apache/commons/lang3/JavaVersion;
+     847: areturn
+     848: getstatic     #34                 // Field JAVA_9:Lorg/apache/commons/lang3/JavaVersion;
+     851: areturn
+     852: getstatic     #37                 // Field JAVA_10:Lorg/apache/commons/lang3/JavaVersion;
+     855: areturn
+     856: getstatic     #40                 // Field JAVA_11:Lorg/apache/commons/lang3/JavaVersion;
+     859: areturn
+     860: getstatic     #43                 // Field JAVA_12:Lorg/apache/commons/lang3/JavaVersion;
+     863: areturn
+     864: getstatic     #46                 // Field JAVA_13:Lorg/apache/commons/lang3/JavaVersion;
+     867: areturn
+     868: getstatic     #49                 // Field JAVA_14:Lorg/apache/commons/lang3/JavaVersion;
+     871: areturn
+     872: getstatic     #52                 // Field JAVA_15:Lorg/apache/commons/lang3/JavaVersion;
+     875: areturn
+     876: getstatic     #55                 // Field JAVA_16:Lorg/apache/commons/lang3/JavaVersion;
+     879: areturn
+     880: getstatic     #58                 // Field JAVA_17:Lorg/apache/commons/lang3/JavaVersion;
+     883: areturn
+     884: getstatic     #61                 // Field JAVA_18:Lorg/apache/commons/lang3/JavaVersion;
+     887: areturn
+     888: getstatic     #64                 // Field JAVA_19:Lorg/apache/commons/lang3/JavaVersion;
+     891: areturn
+     892: getstatic     #67                 // Field JAVA_20:Lorg/apache/commons/lang3/JavaVersion;
+     895: areturn
+     896: getstatic     #70                 // Field JAVA_21:Lorg/apache/commons/lang3/JavaVersion;
+     899: areturn
+     900: getstatic     #73                 // Field JAVA_22:Lorg/apache/commons/lang3/JavaVersion;
+     903: areturn
+     904: getstatic     #76                 // Field JAVA_23:Lorg/apache/commons/lang3/JavaVersion;
+     907: areturn
+     908: getstatic     #79                 // Field JAVA_24:Lorg/apache/commons/lang3/JavaVersion;
+     911: areturn
+     912: getstatic     #82                 // Field JAVA_25:Lorg/apache/commons/lang3/JavaVersion;
+     915: areturn
+     916: getstatic     #85                 // Field JAVA_26:Lorg/apache/commons/lang3/JavaVersion;
+     919: areturn
+     920: getstatic     #88                 // Field JAVA_27:Lorg/apache/commons/lang3/JavaVersion;
+     923: areturn
+     924: getstatic     #91                 // Field JAVA_28:Lorg/apache/commons/lang3/JavaVersion;
+     927: areturn
+     928: aload_0
+     929: invokestatic  #180                // Method toFloatVersion:(Ljava/lang/String;)F
+     932: fstore_3
+     933: fload_3
+     934: f2d
+     935: dconst_1
+     936: dsub
+     937: dconst_1
+     938: dcmpg
+     939: ifge          1016
+     942: aload_0
+     943: bipush        46
+     945: invokevirtual #184                // Method java/lang/String.indexOf:(I)I
+     948: aload_0
+     949: bipush        44
+     951: invokevirtual #184                // Method java/lang/String.indexOf:(I)I
+     954: invokestatic  #188                // Method java/lang/Math.max:(II)I
+     957: istore        4
+     959: aload_0
+     960: bipush        44
+     962: iload         4
+     964: iconst_1
+     965: iadd
+     966: invokevirtual #194                // Method java/lang/String.indexOf:(II)I
+     969: istore        5
+     971: iload         5
+     973: iconst_m1
+     974: if_icmpne     983
+     977: aload_0
+     978: invokevirtual #196                // Method java/lang/String.length:()I
+     981: istore        5
+     983: aload_0
+     984: iload         4
+     986: iconst_1
+     987: iadd
+     988: iload         5
+     990: invokevirtual #199                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     993: invokestatic  #203                // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+     996: ldc           #208                // float 0.9f
+     998: fcmpl
+     999: ifle          1006
+    1002: getstatic     #94                 // Field JAVA_RECENT:Lorg/apache/commons/lang3/JavaVersion;
+    1005: areturn
+    1006: goto          1013
+    1009: astore        6
+    1011: aconst_null
+    1012: areturn
+    1013: goto          1027
+    1016: fload_3
+    1017: ldc           #211                // float 10.0f
+    1019: fcmpl
+    1020: ifle          1027
+    1023: getstatic     #94                 // Field JAVA_RECENT:Lorg/apache/commons/lang3/JavaVersion;
+    1026: areturn
+    1027: aconst_null
+    1028: areturn
+    Exception table:
+       from    to  target type
+         983  1005  1009   Class java/lang/NumberFormatException
+

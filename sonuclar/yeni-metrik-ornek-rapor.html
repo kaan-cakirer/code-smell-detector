@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kod Kokusu Raporu</title>
+<style>
+:root{--zemin:#f5f6f8;--kart:#fff;--yazi:#1d2330;--soluk:#6a7282;--cizgi:#e3e6eb;--vurgu:#2f5bd3;
+  --kirmizi:#c4321f;--kirmizi-z:#fdecea;--sari:#8a5300;--sari-z:#fdf1d6;--mor:#5b3cc4;--mor-z:#eee9fd;--yesil:#1e7a4f;--yesil-z:#e3f4ea}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 32px 48px;background:var(--zemin);color:var(--yazi);font:14px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 10px}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.meta{margin:0;color:var(--soluk);display:flex;flex-wrap:wrap;gap:6px 22px}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0 10px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:14px 16px;border-top:4px solid var(--vurgu)}
+.kart.k-cc{border-top-color:var(--kirmizi)}.kart.k-lpl{border-top-color:#d99a1e}.kart.k-lm{border-top-color:var(--mor)}
+.kb{color:var(--soluk);font-size:12.5px;font-weight:600}
+.kd{font-size:30px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.ka{color:var(--soluk);font-size:12.5px}
+.not{background:var(--sari-z);color:var(--sari);border-radius:8px;padding:8px 12px;margin:6px 0 0}
+.arac{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:22px 0 10px}
+.sekmeler{display:flex;background:#e7e9ee;border-radius:9px;padding:3px}
+.sekmeler button{border:0;background:none;padding:7px 16px;border-radius:7px;font:inherit;font-weight:600;color:var(--soluk);cursor:pointer}
+.sekmeler button.aktif{background:var(--kart);color:var(--yazi);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sekmeler span{font-weight:400;color:var(--soluk);font-size:12.5px}
+#ara{flex:0 1 320px;padding:8px 12px;border:1px solid var(--cizgi);border-radius:8px;font:inherit;background:var(--kart)}
+label{color:var(--soluk);cursor:pointer;user-select:none}
+.panel{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;overflow:hidden}
+.kaydir{max-height:72vh;overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{position:sticky;top:0;z-index:1;background:#f0f2f5;text-align:left;font-size:12.5px;font-weight:600;color:#424a59;
+  padding:9px 12px;border-bottom:1px solid var(--cizgi);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{background:#e6e9ee}
+th.a::after{content:' ▲';font-size:10px}th.z::after{content:' ▼';font-size:10px}
+td{padding:7px 12px;border-bottom:1px solid #eef0f3;vertical-align:middle}
+tbody tr:hover td{background:#f3f6fe}
+tr.kokulu td{background:#fff8f7}
+tr.kokulu td:first-child{box-shadow:inset 3px 0 0 var(--kirmizi)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+td.bos{color:#b8bec9}
+.ad{max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad a{color:inherit;text-decoration:none}.ad a:hover b{color:var(--vurgu);text-decoration:underline}
+.pkg{color:var(--soluk)}
+.ipucu{color:var(--soluk);font-size:11.5px;margin-left:4px}
+td code{color:#3d4554}
+#metotlar td:last-child,#metotlar td:nth-child(-n+2){white-space:nowrap}#metotlar td:nth-child(-n+2){width:1%}
+.asim{display:inline-block;min-width:28px;padding:1px 6px;border-radius:5px;background:var(--kirmizi-z);color:var(--kirmizi);font-weight:700}
+.rozet{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;margin:1px 4px 1px 0;white-space:nowrap}
+.r-cc,.r-koku{background:var(--kirmizi-z);color:var(--kirmizi)}
+.r-lpl{background:var(--sari-z);color:var(--sari)}
+.r-lm{background:var(--mor-z);color:var(--mor)}
+.r-lambda{background:var(--yesil-z);color:var(--yesil)}
+footer{margin-top:28px;background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:16px 20px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0 0 12px}
+dt{font-weight:600;white-space:nowrap}dd{margin:0;color:#3d4554}
+.ornek-satir{display:inline-block;width:4px;height:14px;background:var(--kirmizi);vertical-align:-2px;margin-right:6px}
+@media print{body{background:#fff;padding:0}.arac,.ad a{pointer-events:none}.arac{display:none}
+  .panel[hidden]{display:block}.panel{margin-bottom:18px;break-inside:auto}.kaydir{max-height:none;overflow:visible}
+  th{position:static}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Kod Kokusu Raporu</h1>
+<p class="meta"><span>Kaynak: <code>ornekler/yeni-metrik-ornek/classes</code></span><span>Tarih: 30.11.2026 17:38</span><span>Okunamayan dosya: 0</span></p>
+</header>
+<section class="kartlar">
+<div class="kart "><div class="kb">Sınıf</div><div class="kd">1</div><div class="ka">1 tanesinde koku adayı var</div></div>
+<div class="kart "><div class="kb">Metot</div><div class="kd">4</div><div class="ka">lambda gövdeleri dahil</div></div>
+<div class="kart k-cc"><div class="kb">Karmaşık metot</div><div class="kd">0</div><div class="ka">CC &gt; 10</div></div>
+<div class="kart k-lpl"><div class="kb">Long Parameter List</div><div class="kd">1</div><div class="ka">PARAM ≥ 5 · 1 tanesinde CC ≤ 10</div></div>
+<div class="kart k-lm"><div class="kb">Long Method</div><div class="kd">1</div><div class="ka">INSN ≥ 150 · 1 tanesinde CC ≤ 10</div></div>
+</section>
+<div class="arac">
+<div class="sekmeler"><button class="aktif" data-s="siniflar">Sınıflar <span id="siniflar-sayi"></span></button><button data-s="metotlar">Metotlar <span id="metotlar-sayi"></span></button></div>
+<input id="ara" type="search" placeholder="Sınıf veya metot adı ara…">
+<label><input id="yalniz" type="checkbox"> Yalnızca koku adayları</label>
+</div>
+<div class="panel" id="p-siniflar"><div class="kaydir">
+<table class="veri" id="siniflar">
+<thead><tr><th>Sınıf</th><th class="num" title="Metot sayısı">NOM</th><th class="num" title="Metotların CC toplamı">WMC</th><th class="num" title="En karmaşık metodun CC değeri">MAXCC</th><th class="num" title="Bağımlı olunan farklı sınıf sayısı">FANOUT</th><th class="num" title="Bunlardan analiz edilen projeye ait olanlar">FANOUT_PROJ</th><th class="num" title="En az bir kuralı tetikleyen metot sayısı">Koku adayı</th></tr></thead>
+<tbody>
+<tr class="kokulu" data-k="1" data-ara="siparis"><td class="ad" data-v="Siparis"><a href="#" class="sinif-git" title="Bu sınıfın metotlarını göster"><b>Siparis</b></a></td><td class="num" data-v="4">4</td><td class="num" data-v="8">8</td><td class="num" data-v="5">5</td><td class="num" data-v="3">3</td><td class="num" data-v="0">0</td><td class="num" data-v="2"><span class="rozet r-koku">2 metot</span></td></tr>
+</tbody>
+</table>
+</div></div>
+<div class="panel" id="p-metotlar" hidden><div class="kaydir">
+<table class="veri" id="metotlar">
+<thead><tr><th>Sınıf</th><th>Metot</th><th title="Parametre tipleri → dönüş tipi. Ham tanımlayıcı için üzerine gelin.">İmza</th><th class="num" title="Çevrimsel karmaşıklık">CC</th><th class="num" title="Parametre sayısı">PARAM</th><th class="num" title="Bytecode talimat sayısı">INSN</th><th>Lambda</th><th>Koku adayları</th></tr></thead>
+<tbody>
+<tr data-ara="siparis &lt;init&gt;"><td class="ad" data-v="Siparis" title="Siparis"><b>Siparis</b></td><td data-v="&lt;init&gt;">&lt;init&gt; <span class="ipucu">yapıcı</span></td><td><code title="()V">()</code></td><td class="num" data-v="1">1</td><td class="num" data-v="0">0</td><td class="num" data-v="3">3</td><td></td><td></td></tr>
+<tr class="kokulu" data-k="1" data-ara="siparis kayitolustur"><td class="ad" data-v="Siparis" title="Siparis"><b>Siparis</b></td><td data-v="kayitOlustur">kayitOlustur</td><td><code title="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DI)Ljava/lang/String;">(String, String, String, String, String, double, int) → String</code></td><td class="num" data-v="1">1</td><td class="num" data-v="7"><span class="asim">7</span></td><td class="num" data-v="11">11</td><td></td><td><span class="rozet r-lpl">Long Parameter List</span></td></tr>
+<tr class="kokulu" data-k="1" data-ara="siparis faturayazdir"><td class="ad" data-v="Siparis" title="Siparis"><b>Siparis</b></td><td data-v="faturaYazdir">faturaYazdir</td><td><code title="(Ljava/lang/String;)V">(String)</code></td><td class="num" data-v="1">1</td><td class="num" data-v="1">1</td><td class="num" data-v="187"><span class="asim">187</span></td><td></td><td><span class="rozet r-lm">Long Method</span></td></tr>
+<tr data-ara="siparis indirimhesapla"><td class="ad" data-v="Siparis" title="Siparis"><b>Siparis</b></td><td data-v="indirimHesapla">indirimHesapla</td><td><code title="(DZ)D">(double, boolean) → double</code></td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="26">26</td><td></td><td></td></tr>
+</tbody>
+</table>
+</div></div>
+<footer>
+<h2>Okuma kılavuzu</h2>
+<dl>
+<dt><span class="ornek-satir"></span>Kırmızı kenarlı satır</dt><dd>En az bir koku kuralını tetikleyen sınıf veya metot.</dd>
+<dt><span class="asim">12</span></dt><dd>Eşiği aşan değer (bu değer yüzünden etiket konmuştur).</dd>
+<dt>CC</dt><dd>Çevrimsel karmaşıklık: 1 + koşullu dallanma + switch case + catch sayısı. CC &gt; 10 ise <span class="rozet r-cc">Karmaşık metot</span></dd>
+<dt>PARAM</dt><dd>Parametre sayısı. PARAM ≥ 5 ise <span class="rozet r-lpl">Long Parameter List</span></dd>
+<dt>INSN</dt><dd>Bytecode talimat sayısı. INSN ≥ 150 ise <span class="rozet r-lm">Long Method</span>(inceleme adayı; derleyici ek kod üretebilir).</dd>
+<dt>NOM / WMC / MAXCC</dt><dd>Sınıfın metot sayısı / metotların CC toplamı / en yüksek CC.</dd>
+<dt>FANOUT / FANOUT_PROJ</dt><dd>Sınıfın bağımlı olduğu farklı sınıf sayısı / bunlardan analiz edilen projeye ait olanlar.</dd>
+<dt>&lt;init&gt; / &lt;clinit&gt;</dt><dd>Yapıcı metot / statik başlatma bloğu (derleyicinin verdiği adlar).</dd>
+</dl>
+<p class="meta">Sütun başlığına tıklayınca sıralanır (ikinci tıklama yönü çevirir). Bir sınıf adına tıklayınca o sınıfın metotları açılır.</p>
+</footer>
+<script>
+(function(){
+  var ara=document.getElementById('ara'), yalniz=document.getElementById('yalniz');
+  var tablolar=document.querySelectorAll('table.veri');
+  function hucre(r,i){var c=r.cells[i];return c.hasAttribute('data-v')?c.getAttribute('data-v'):c.textContent;}
+  // Siralama: sayisal sutunda ilk tiklama buyukten kucuge
+  tablolar.forEach(function(t){
+    var basliklar=t.tHead.rows[0].cells;
+    Array.prototype.forEach.call(basliklar,function(th,i){
+      th.addEventListener('click',function(){
+        var num=th.classList.contains('num');
+        var yon=th.classList.contains('z')?'a':th.classList.contains('a')?'z':(num?'z':'a');
+        Array.prototype.forEach.call(basliklar,function(x){x.classList.remove('a','z');});
+        th.classList.add(yon);
+        var tb=t.tBodies[0], satirlar=Array.prototype.slice.call(tb.rows);
+        satirlar.sort(function(r1,r2){
+          var a=hucre(r1,i), b=hucre(r2,i);
+          var k=num?(a-b):a.localeCompare(b,'tr');
+          return yon==='a'?k:-k;
+        });
+        satirlar.forEach(function(r){tb.appendChild(r);});
+      });
+    });
+  });
+  // Arama ve 'yalnizca koku adaylari'
+  function suz(){
+    var q=ara.value.trim().toLowerCase(), y=yalniz.checked;
+    tablolar.forEach(function(t){
+      var n=0, top=t.tBodies[0].rows.length;
+      Array.prototype.forEach.call(t.tBodies[0].rows,function(r){
+        var g=(!y||r.hasAttribute('data-k'))&&(!q||r.getAttribute('data-ara').indexOf(q)>=0);
+        r.hidden=!g; if(g)n++;
+      });
+      document.getElementById(t.id+'-sayi').textContent=(n===top?top:n+' / '+top);
+    });
+  }
+  ara.addEventListener('input',suz); yalniz.addEventListener('change',suz);
+  // Sekmeler
+  var dugmeler=document.querySelectorAll('.sekmeler button');
+  function sekme(ad){
+    dugmeler.forEach(function(d){d.classList.toggle('aktif',d.getAttribute('data-s')===ad);});
+    document.querySelectorAll('.panel').forEach(function(p){p.hidden=(p.id!=='p-'+ad);});
+  }
+  dugmeler.forEach(function(d){d.addEventListener('click',function(){sekme(d.getAttribute('data-s'));});});
+  // Sinif adina tiklayinca o sinifin metotlari
+  document.querySelectorAll('.sinif-git').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      ara.value=a.parentNode.getAttribute('data-v'); suz(); sekme('metotlar');
+    });
+  });
+  suz();
+})();
+</script>
+</body>
+</html>

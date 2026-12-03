@@ -1,0 +1,15 @@
+SINIF                                                          NOM   WMC  MAXCC  FANOUT FANOUT_PROJ
+----------------------------------------------------------------------------------------------------
+Siparis                                                          4     8      5       3           0
+      CC=1   PARAM=0  INSN=3    <init>()V
+      CC=1   PARAM=7  INSN=11   kayitOlustur(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DI)Ljava/lang/String;  <-- Long Parameter List adayi
+      CC=1   PARAM=1  INSN=187  faturaYazdir(Ljava/lang/String;)V  <-- Long Method adayi (incele)
+      CC=5   PARAM=2  INSN=26   indirimHesapla(DZ)D
+      bagimliliklar: [java.io.PrintStream, java.lang.String, java.lang.System]
+----------------------------------------------------------------------------------------------------
+Analiz edilen sinif: 1 | metot: 4 | okunamayan dosya: 0 | sure: 45 ms
+
+KOKU ADAYLARI  (Long Parameter List: PARAM >= 5 | Long Method: INSN >= 150 | karmasik: CC > 10)
+----------------------------------------------------------------------------------------------------
+Long Parameter List adayi:    1 metot | bunlarin    1 tanesinde CC <= 10 (CC tek basina yakalayamazdi)
+Long Method adayi        :    1 metot | bunlarin    1 tanesinde CC <= 10 (CC tek basina yakalayamazdi)

@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Derleme ciktisi (./derle.sh yeniden uretir)
+out/
+
+# Apache Commons Lang kaynak kodu: kendi .git'i olan ayri bir klon.
+# Yeniden indirmek icin: git clone https://github.com/apache/commons-lang ornekler/buyuk-ornek/commons-lang
+# Analiz edilen derlenmis hali (commons-lang-classes/) repoda duruyor.
+ornekler/buyuk-ornek/commons-lang/
+
+# VS Code Java upgrade eklentisinin biraktigi kayitlar
+.github/modernize/
