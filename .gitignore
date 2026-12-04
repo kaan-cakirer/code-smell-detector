@@ -11,3 +11,6 @@ ornekler/buyuk-ornek/commons-lang/
 
 # VS Code Java upgrade eklentisinin biraktigi kayitlar
 .github/modernize/
+
+# Kisisel sunum/rapor notlari: repoya girmesin
+SAS/
