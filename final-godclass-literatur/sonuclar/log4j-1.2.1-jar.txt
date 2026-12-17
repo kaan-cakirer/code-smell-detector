@@ -1,0 +1,58 @@
+=== Log4j 1.2.1, dagitilan jar (lf5 yok) ===
+Analiz edilen: 147 .class (ust duzey 123, ic/anonim 24) | arayuz 14 | sinif 133 | okunamayan 0
+K_WMC (WMC>=47)                        :   7 sinif (%5,3)
+K_FAN (WMC>=47 ve FANOUT_PROJ>=10)     :   5 sinif (%3,8)
+K_LM  (WMC>=47 ve ATFD>5 ve TCC<1/3)   :   3 sinif (%2,3)
+(bilgi) K_LM_P (ATFD yerine ATFD_PROJ) :   3 sinif (%2,3)
+DECOR Blob kural karti (Moha vd. 2010)  :   4 sinif (%3,0)
+Yalnizca ust duzey siniflar (110)       : K_LM 3 (%2,7) | DECOR 3 (%2,7)
+
+DECOR Blob kural karti ayrintisi:
+  VERY_HIGH (box-plot ust siniri Q3+1.5*IQR): NMD+NAD > 31.5 | LCOM5 > 2.500 (bulaniklik %20: > 2.000)
+  LargeClass 8 | LowCohesion 0 | ControllerClass 5 | MainClass (UNION) 13 | DataClass 9 | Blob 4
+  (varyant) DataClass sarti olmadan (yalniz MainClass)        : 13 sinif
+  (varyant) Yalniz LargeClass (NMD+NAD VERY_HIGH)              : 8 sinif
+  ControllerClass'i tetikleyen kelimeler (sinif sayisi): {control=1, drive=1, manage=1, process=1, system=1}
+  DECOR ile K_LM ortak: 0 | yalniz DECOR: 4 | yalniz K_LM: 3
+
+Makalede adi gecen siniflar:
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.log4j.Category                                     54   117      10      3  0.233    1/133  K_WMC K_FAN
+  org.apache.log4j.lf5.viewer.LogBrokerMonitor               BULUNAMADI
+
+Ayni siniflar, DECOR olcutleri:
+  SINIF                                                       NMD  NAD  LCOM5 KONT  NDC LARGE LOWCH  DECOR / K_LM
+  org.apache.log4j.Category                                    53    9  0.880    -    0     E     -  - / -
+
+K_LM adaylari (Lanza-Marinescu kurali):
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.log4j.xml.DOMConfigurator                          28   104      18     26  0.068    2/133  K_WMC K_FAN K_LM
+  org.apache.log4j.PropertyConfigurator                         17    52      17      7  0.033    6/133  K_WMC K_FAN K_LM
+  org.apache.log4j.Hierarchy                                    25    50      13      7  0.123    7/133  K_WMC K_FAN K_LM
+
+DECOR Blob adaylari (NMD+NAD'a gore ilk 25):
+  SINIF                                                       NMD  NAD  LCOM5 KONT  NDC LARGE LOWCH  DECOR / K_LM
+  org.apache.log4j.spi.LoggingEvent                            16   20  0.996    -    2     E     -  BLOB / -
+  org.apache.log4j.chainsaw.MyTableModel                       18   15  0.904    -    1     E     -  BLOB / -
+  org.apache.log4j.LogManager                                  11    6  0.907    E    2     -     -  BLOB / -
+  org.apache.log4j.chainsaw.MyTableModel$Processor              2    0  0.000    E    1     -     -  BLOB / -
+
+WMC'si en yuksek 15 sinif:
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.log4j.Category                                     54   117      10      3  0.233    1/133  K_WMC K_FAN
+  org.apache.log4j.xml.DOMConfigurator                          28   104      18     26  0.068    2/133  K_WMC K_FAN K_LM
+  org.apache.log4j.net.SyslogAppender                           16    67       7      5  0.205    3/133  K_WMC
+  org.apache.log4j.helpers.OptionConverter                      14    66       5      2  0.000    4/133  K_WMC
+  org.apache.log4j.helpers.PatternParser                         7    56      15      5  0.400    5/133  K_WMC K_FAN
+  org.apache.log4j.PropertyConfigurator                         17    52      17      7  0.033    6/133  K_WMC K_FAN K_LM
+  org.apache.log4j.Hierarchy                                    25    50      13      7  0.123    7/133  K_WMC K_FAN K_LM
+  org.apache.log4j.chainsaw.MyTableModel                        19    45       5      8  0.559    8/133  -
+  org.apache.log4j.net.SMTPAppender                             24    45       9     12  0.121    9/133  -
+  org.apache.log4j.jmx.AppenderDynamicMBean                     11    43      10     15  0.750   10/133  -
+  org.apache.log4j.WriterAppender                               20    42       6      4  0.235   11/133  -
+  org.apache.log4j.spi.LoggingEvent                             17    38      11      6  0.055   12/133  -
+  org.apache.log4j.config.PropertySetter                         9    37       6      7  0.393   13/133  -
+  org.apache.log4j.jmx.LayoutDynamicMBean                        9    34       8     13  0.619   14/133  -
+  org.apache.log4j.net.SocketAppender                           19    34       5      5  0.158   15/133  -
+
+CSV yazildi: final-godclass-literatur/sonuclar/log4j-1.2.1-jar.csv

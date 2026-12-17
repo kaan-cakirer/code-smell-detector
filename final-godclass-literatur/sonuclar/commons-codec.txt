@@ -1,0 +1,49 @@
+=== Commons Codec 1.23.0 (LANDFILL: 1 Blob) ===
+Analiz edilen: 162 .class (ust duzey 90, ic/anonim 72) | arayuz 16 | sinif 146 | okunamayan 0
+K_WMC (WMC>=47)                        :  14 sinif (%9,6)
+K_FAN (WMC>=47 ve FANOUT_PROJ>=10)     :   1 sinif (%0,7)
+K_LM  (WMC>=47 ve ATFD>5 ve TCC<1/3)   :   1 sinif (%0,7)
+(bilgi) K_LM_P (ATFD yerine ATFD_PROJ) :   0 sinif (%0,0)
+DECOR Blob kural karti (Moha vd. 2010)  :   6 sinif (%4,1)
+Yalnizca ust duzey siniflar (77)       : K_LM 1 (%1,3) | DECOR 6 (%7,8)
+
+DECOR Blob kural karti ayrintisi:
+  VERY_HIGH (box-plot ust siniri Q3+1.5*IQR): NMD+NAD > 33.0 | LCOM5 > 2.500 (bulaniklik %20: > 2.000)
+  LargeClass 11 | LowCohesion 0 | ControllerClass 4 | MainClass (UNION) 15 | DataClass 4 | Blob 6
+  (varyant) DataClass sarti olmadan (yalniz MainClass)        : 15 sinif
+  (varyant) Yalniz LargeClass (NMD+NAD VERY_HIGH)              : 11 sinif
+  ControllerClass'i tetikleyen kelimeler (sinif sayisi): {process=4}
+  DECOR ile K_LM ortak: 1 | yalniz DECOR: 5 | yalniz K_LM: 0
+
+K_LM adaylari (Lanza-Marinescu kurali):
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.commons.codec.language.bm.Rule                     34   112      12      6  0.026    4/146  K_WMC K_FAN K_LM
+
+DECOR Blob adaylari (NMD+NAD'a gore ilk 25):
+  SINIF                                                       NMD  NAD  LCOM5 KONT  NDC LARGE LOWCH  DECOR / K_LM
+  org.apache.commons.codec.binary.BaseNCodec                   36   20  1.006    -    2     E     -  BLOB / -
+  org.apache.commons.codec.language.DoubleMetaphone            38    6  1.000    -    1     E     -  BLOB / -
+  org.apache.commons.codec.binary.Hex                          31    5  1.000    -    3     E     -  BLOB / -
+  org.apache.commons.codec.language.bm.Rule                    21   13  1.000    -    1     E     -  BLOB / K_LM
+  ...pache.commons.codec.language.MatchRatingApproachEncoder   12    5  1.080    E    1     -     -  BLOB / -
+  org.apache.commons.codec.language.ColognePhonetic             7   10  1.020    E    1     -     -  BLOB / -
+
+WMC'si en yuksek 15 sinif:
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.commons.codec.language.DoubleMetaphone             39   274       3      1  0.002    1/146  K_WMC
+  org.apache.commons.codec.digest.DigestUtils                  139   146       2      1  0.002    2/146  K_WMC
+  org.apache.commons.codec.binary.Base64                        46   121       7      5  0.011    3/146  K_WMC
+  org.apache.commons.codec.language.bm.Rule                     34   112      12      6  0.026    4/146  K_WMC K_FAN K_LM
+  org.apache.commons.codec.language.Metaphone                   12   109       1      1  0.018    5/146  K_WMC
+  org.apache.commons.codec.binary.BaseNCodec                    37   102       7      1  0.014    6/146  K_WMC
+  org.apache.commons.codec.binary.Base32                        22    75       5      5  0.109    7/146  K_WMC
+  org.apache.commons.codec.net.QuotedPrintableCodec             25    69       4      1  0.012    8/146  K_WMC
+  org.apache.commons.codec.digest.HmacUtils                     60    68       3      1  0.004    9/146  K_WMC
+  org.apache.commons.codec.digest.MurmurHash3                   27    59       2      0  0.000   10/146  K_WMC
+  org.apache.commons.codec.language.DaitchMokotoffSoundex       13    56       5      1  0.000   11/146  K_WMC
+  ...pache.commons.codec.language.MatchRatingApproachEncoder    13    55       1      1  0.000   12/146  K_WMC
+  org.apache.commons.codec.net.PercentCodec                     15    54       3      1  0.064   13/146  K_WMC
+  org.apache.commons.codec.binary.Hex                           32    53       3      1  0.008   14/146  K_WMC
+  org.apache.commons.codec.binary.Base58                        15    46       3      4  0.061   15/146  -
+
+CSV yazildi: final-godclass-literatur/sonuclar/commons-codec.csv

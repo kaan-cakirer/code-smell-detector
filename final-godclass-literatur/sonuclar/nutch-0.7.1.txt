@@ -1,0 +1,72 @@
+=== Nutch 0.7.1 (Moha vd. 2008) ===
+Analiz edilen: 463 .class (ust duzey 247, ic/anonim 216) | arayuz 43 | sinif 420 | okunamayan 0
+K_WMC (WMC>=47)                        :  28 sinif (%6,7)
+K_FAN (WMC>=47 ve FANOUT_PROJ>=10)     :  14 sinif (%3,3)
+K_LM  (WMC>=47 ve ATFD>5 ve TCC<1/3)   :   9 sinif (%2,1)
+(bilgi) K_LM_P (ATFD yerine ATFD_PROJ) :   5 sinif (%1,2)
+DECOR Blob kural karti (Moha vd. 2010)  :  11 sinif (%2,6)
+Yalnizca ust duzey siniflar (207)       : K_LM 6 (%2,9) | DECOR 9 (%4,3)
+
+DECOR Blob kural karti ayrintisi:
+  VERY_HIGH (box-plot ust siniri Q3+1.5*IQR): NMD+NAD > 28.0 | LCOM5 > 2.145 (bulaniklik %20: > 1.716)
+  LargeClass 27 | LowCohesion 4 | ControllerClass 22 | MainClass (UNION) 46 | DataClass 21 | Blob 11
+  (varyant) DataClass sarti olmadan (yalniz MainClass)        : 46 sinif
+  (varyant) Yalniz LargeClass (NMD+NAD VERY_HIGH)              : 27 sinif
+  ControllerClass'i tetikleyen kelimeler (sinif sayisi): {command=1, manage=2, process=12, system=8}
+  DECOR ile K_LM ortak: 4 | yalniz DECOR: 7 | yalniz K_LM: 5
+
+Makalede adi gecen siniflar:
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.nutch.ndfs.FSNamesystem                            36   155      12      8  0.364    3/420  K_WMC K_FAN
+  org.apache.nutch.mapReduce.JobTracker                         35    63      19      9  0.169   12/420  K_WMC K_FAN K_LM
+
+Ayni siniflar, DECOR olcutleri:
+  SINIF                                                       NMD  NAD  LCOM5 KONT  NDC LARGE LOWCH  DECOR / K_LM
+  org.apache.nutch.ndfs.FSNamesystem                           35   24  0.918    E    0     E     -  - / -
+  org.apache.nutch.mapReduce.JobTracker                        34   22  0.966    E    1     E     -  BLOB / K_LM
+
+K_LM adaylari (Lanza-Marinescu kurali):
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.nutch.analysis.NutchAnalysisTokenManager           25   120       4     10  0.171    5/420  K_WMC K_LM
+  org.apache.nutch.util.NutchConf                               25    73       1      8  0.016    9/420  K_WMC K_LM
+  org.apache.nutch.ndfs.NDFS$NameNode                            4    66      16      7  0.000   11/420  K_WMC K_FAN K_LM
+  org.apache.nutch.mapReduce.JobTracker                         35    63      19      9  0.169   12/420  K_WMC K_FAN K_LM
+  org.apache.nutch.searcher.DistributedSearch$Client            22    61      11      6  0.099   14/420  K_WMC K_FAN K_LM
+  org.apache.nutch.ipc.RPC                                      10    55      10      6  0.036   17/420  K_WMC K_FAN K_LM
+  org.apache.nutch.mapReduce.JobTracker$JobInProgress           22    52      13     15  0.271   20/420  K_WMC K_FAN K_LM
+  org.apache.nutch.fs.NDFSFileSystem                            28    50       8      6  0.280   23/420  K_WMC K_LM
+  org.apache.nutch.db.WebDBReader                               14    47      16      6  0.182   27/420  K_WMC K_FAN K_LM
+
+DECOR Blob adaylari (NMD+NAD'a gore ilk 25):
+  SINIF                                                       NMD  NAD  LCOM5 KONT  NDC LARGE LOWCH  DECOR / K_LM
+  org.apache.nutch.analysis.NutchAnalysis                      54   24  0.922    -    1     E     -  BLOB / -
+  org.apache.nutch.mapReduce.JobTracker                        34   22  0.966    E    1     E     -  BLOB / K_LM
+  org.apache.nutch.db.Page                                     32   10  0.815    -    1     E     -  BLOB / -
+  org.apache.nutch.parse.ParseStatus                           24   17  0.980    -    1     E     -  BLOB / -
+  org.apache.nutch.mapReduce.JobTracker$JobInProgress          22   18  0.897    -    1     E     -  BLOB / K_LM
+  org.apache.nutch.fs.NDFSFileSystem                           27    4  0.880    E    1     E     -  BLOB / K_LM
+  org.apache.nutch.mapReduce.TaskTracker                       13   18  0.922    -    1     E     -  BLOB / -
+  org.apache.nutch.searcher.NutchBean                          22    8  0.875    -    1     E     -  BLOB / -
+  org.apache.nutch.fs.NutchFileSystem                          28    2  1.000    E    1     E     -  BLOB / -
+  org.apache.nutch.searcher.DistributedSearch$Client           21    8  0.944    -    1     E     -  BLOB / K_LM
+  org.apache.nutch.fs.LocalFileSystem                          24    4  0.955    E    1     -     -  BLOB / -
+
+WMC'si en yuksek 15 sinif:
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.nutch.analysis.NutchAnalysis                       55   277      10      5  0.268    1/420  K_WMC K_FAN
+  ...pache.nutch.quality.dynamic.PageDescriptionTokenManager    35   225       3     10  0.349    2/420  K_WMC
+  org.apache.nutch.ndfs.FSNamesystem                            36   155      12      8  0.364    3/420  K_WMC K_FAN
+  org.apache.nutch.segment.SegmentReader                        18   124      18      8  0.439    4/420  K_WMC K_FAN
+  org.apache.nutch.analysis.NutchAnalysisTokenManager           25   120       4     10  0.171    5/420  K_WMC K_LM
+  org.apache.nutch.ndfs.FSDirectory                             25    87       7      0  0.194    6/420  K_WMC
+  org.apache.nutch.tools.SegmentMergeTool                        6    85      17     16  0.333    7/420  K_WMC K_FAN
+  org.apache.nutch.quality.dynamic.PageDescription              25    75       5      4  0.424    8/420  K_WMC
+  org.apache.nutch.util.NutchConf                               25    73       1      8  0.016    9/420  K_WMC K_LM
+  org.apache.nutch.mapReduce.JobConf                            39    67       7      4  0.040   10/420  K_WMC
+  org.apache.nutch.ndfs.NDFS$NameNode                            4    66      16      7  0.000   11/420  K_WMC K_FAN K_LM
+  org.apache.nutch.mapReduce.JobTracker                         35    63      19      9  0.169   12/420  K_WMC K_FAN K_LM
+  org.apache.nutch.tools.PruneIndexTool                          6    63       8      3  0.167   13/420  K_WMC
+  org.apache.nutch.searcher.DistributedSearch$Client            22    61      11      6  0.099   14/420  K_WMC K_FAN K_LM
+  org.apache.nutch.quality.dynamic.SimpleCharStream             28    59       0      1  0.537   15/420  K_WMC
+
+CSV yazildi: final-godclass-literatur/sonuclar/nutch-0.7.1.csv

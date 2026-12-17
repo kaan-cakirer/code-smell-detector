@@ -1,0 +1,4 @@
+# Indirilen proje jarlari (deney/indir.sh yeniden indirir)
+projeler/
+# Derlenmis deney araci (deney/calistir.sh yeniden derler)
+deney/out/

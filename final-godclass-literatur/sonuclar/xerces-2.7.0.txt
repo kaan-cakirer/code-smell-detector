@@ -1,0 +1,127 @@
+=== Xerces 2.7.0 (DECOR 2010, Vaucher 2009) ===
+Analiz edilen: 687 .class (ust duzey 503, ic/anonim 184) | arayuz 112 | sinif 575 | okunamayan 0
+K_WMC (WMC>=47)                        : 116 sinif (%20,2)
+K_FAN (WMC>=47 ve FANOUT_PROJ>=10)     :  70 sinif (%12,2)
+K_LM  (WMC>=47 ve ATFD>5 ve TCC<1/3)   :  60 sinif (%10,4)
+(bilgi) K_LM_P (ATFD yerine ATFD_PROJ) :  50 sinif (%8,7)
+DECOR Blob kural karti (Moha vd. 2010)  :  71 sinif (%12,3)
+Yalnizca ust duzey siniflar (393)       : K_LM 57 (%14,5) | DECOR 65 (%16,5)
+
+DECOR Blob kural karti ayrintisi:
+  VERY_HIGH (box-plot ust siniri Q3+1.5*IQR): NMD+NAD > 41.5 | LCOM5 > 2.424 (bulaniklik %20: > 1.939)
+  LargeClass 55 | LowCohesion 3 | ControllerClass 68 | MainClass (UNION) 102 | DataClass 82 | Blob 71
+  (varyant) DataClass sarti olmadan (yalniz MainClass)        : 102 sinif
+  (varyant) Yalniz LargeClass (NMD+NAD VERY_HIGH)              : 55 sinif
+  ControllerClass'i tetikleyen kelimeler (sinif sayisi): {manage=7, process=37, system=26}
+  DECOR ile K_LM ortak: 37 | yalniz DECOR: 34 | yalniz K_LM: 23
+
+K_LM adaylari (Lanza-Marinescu kurali):
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.xerces.impl.xpath.regex.RegularExpression          52   839      16     35  0.071    1/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.dv.xs.XSSimpleTypeDecl                 86   666      60     48  0.175    2/575  K_WMC K_FAN K_LM
+  org.apache.xerces.xinclude.XIncludeHandler                   113   470      44     38  0.117    3/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.XMLSchemaValidator                  62   431      61    102  0.212    4/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.traversers.XSDHandler               44   381      58     50  0.182    6/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.CoreDocumentImpl                       126   369      32     43  0.036    8/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.XMLDTDScannerImpl                      44   354      20     15  0.268   10/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.dtd.DTDGrammar                         99   325      29     37  0.041   12/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.XMLEntityManager                       46   322      31     24  0.159   13/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.NodeImpl                                84   289       6     19  0.066   15/575  K_WMC K_LM
+  org.apache.xerces.impl.XML11EntityScanner                     13   287       9      9  0.000   16/575  K_WMC K_LM
+  org.apache.xerces.dom.DOMNormalizer                           33   272      51     68  0.037   17/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.dtd.XMLDTDValidator                    50   271      34     32  0.257   18/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.XSConstraints                       32   270      23     48  0.000   19/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.AbstractSAXParser                   53   263      29     38  0.159   20/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.XMLScanner                             36   246      14      7  0.171   21/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.DeferredDocumentImpl                    80   221      25      6  0.153   25/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.DOMParserImpl                       21   201      21     19  0.066   27/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.XMLSchemaLoader                     41   185      41     42  0.108   28/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.DocumentImpl                            46   178      13     23  0.181   29/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.XMLDocumentFragmentScannerImpl         34   174      25     12  0.300   30/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.traversers.XSAttributeChecker       12   170      20     15  0.178   31/575  K_WMC K_FAN K_LM
+  org.apache.xerces.util.DOMUtil                                47   170       5     21  0.000   32/575  K_WMC K_LM
+  org.apache.xerces.impl.xs.traversers.XSDAbstractTraverser     12   169      33     63  0.267   33/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.ElementImpl                             43   162      14     17  0.312   36/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.AttrImpl                                47   159       7     12  0.117   37/575  K_WMC K_LM
+  ...pache.xerces.impl.xs.traversers.XSDComplexTypeTraverser    18   158      32     37  0.176   38/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.ParentNode                              34   145       7     11  0.169   41/575  K_WMC K_LM
+  org.apache.xerces.parsers.XML11Configuration                  36   145      41     24  0.097   42/575  K_WMC K_FAN K_LM
+  org.apache.xerces.jaxp.validation.ValidatorHandlerImpl        54   138      31     29  0.146   44/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.XML11DTDConfiguration               35   121      39     22  0.099   47/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.XML11NonValidatingConfiguration     35   120      33     14  0.099   48/575  K_WMC K_FAN K_LM
+  ...apache.xerces.impl.xs.traversers.XSDSimpleTypeTraverser    10   108      23     20  0.056   51/575  K_WMC K_FAN K_LM
+  ...apache.xerces.impl.xs.XMLSchemaValidator$ValueStoreBase    21    97       7      7  0.179   54/575  K_WMC K_LM
+  org.apache.xerces.dom.TextImpl                                19    95       5      8  0.000   56/575  K_WMC K_LM
+  org.apache.xerces.impl.xs.models.XSDFACM                      14    95      11     11  0.318   57/575  K_WMC K_FAN K_LM
+  org.apache.xerces.xinclude.XIncludeTextReader                 11    94      11     15  0.156   58/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.SchemaGrammar                       51    90      39      9  0.034   63/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.TreeWalkerImpl                          23    86       1      6  0.212   64/575  K_WMC K_LM
+  org.apache.xerces.dom.AttributeMap                            15    81       7     19  0.000   68/575  K_WMC K_LM
+  org.apache.xerces.impl.dv.xs.DurationDV                       10    78       5      7  0.000   70/575  K_WMC K_LM
+  org.apache.xerces.impl.xs.XSModelImpl                         17    78      22     12  0.295   71/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.opti.SchemaDOM                      25    76      10     22  0.243   72/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.traversers.XSDElementTraverser       6    75      24     37  0.100   73/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.DTDConfiguration                    23    75      27     17  0.012   74/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.ElementNSImpl                           16    69      15      6  0.227   79/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.NonValidatingConfiguration          22    68      23      8  0.033   81/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.traversers.XSDAttributeTraverser     6    67      22     24  0.000   82/575  K_WMC K_FAN K_LM
+  org.apache.xerces.jaxp.SAXParserImpl$JAXPSAXParser            17    66      10      6  0.286   83/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.DOMParser                           16    64      16     25  0.055   86/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.XMLDocumentScannerImpl                 15    63      26      7  0.090   87/575  K_WMC K_FAN K_LM
+  org.apache.xerces.util.XMLCatalogResolver                     22    63       7     16  0.140   88/575  K_WMC K_LM
+  org.apache.xerces.jaxp.validation.DOMValidatorHelper          13    62      20     35  0.288   90/575  K_WMC K_FAN K_LM
+  org.apache.xerces.jaxp.validation.DOMResultBuilder            28    57      24     40  0.102   94/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.XSAttributeGroupDecl                14    56      15     15  0.256   95/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.opti.SchemaParsingConfig            15    54      25      9  0.055   99/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.SubstitutionGroupHandler            10    50       7     12  0.143  111/575  K_WMC K_LM
+  ...MLDocumentFragmentScannerImpl$FragmentContentDispatcher     6    49      13     13  0.100  113/575  K_WMC K_FAN K_LM
+  org.apache.xerces.jaxp.validation.DOMResultAugmentor          27    49      21     19  0.031  114/575  K_WMC K_FAN K_LM
+  ...rces.jaxp.validation.XMLSchemaValidatorComponentManager    14    49      17     10  0.321  115/575  K_WMC K_FAN K_LM
+
+DECOR Blob adaylari (NMD+NAD'a gore ilk 25):
+  SINIF                                                       NMD  NAD  LCOM5 KONT  NDC LARGE LOWCH  DECOR / K_LM
+  org.apache.xerces.xinclude.XIncludeHandler                  112   88  0.984    E    7     E     -  BLOB / K_LM
+  org.apache.xerces.impl.dv.xs.XSSimpleTypeDecl                85  109  0.976    -    6     E     -  BLOB / K_LM
+  org.apache.xerces.impl.dtd.DTDGrammar                        99   75  0.981    E    2     E     -  BLOB / K_LM
+  org.apache.xerces.impl.xs.XMLSchemaValidator                 61  112  0.972    E   10     E     -  BLOB / K_LM
+  org.apache.xerces.dom.CoreDocumentImpl                      125   23  0.979    E    9     E     -  BLOB / K_LM
+  org.apache.xerces.impl.xs.traversers.XSDHandler              43  104  0.970    E   10     E     -  BLOB / K_LM
+  org.apache.xerces.impl.xpath.regex.Token                     51   66  1.009    -    1     E     -  BLOB / -
+  org.apache.xerces.parsers.XML11Configuration                 36   79  1.003    -    3     E     -  BLOB / K_LM
+  org.apache.xerces.impl.xs.traversers.XSAttributeChecker      11  103  1.061    -    6     E     -  BLOB / K_LM
+  org.apache.xerces.impl.dtd.XMLDTDValidator                   49   64  0.958    E    5     E     -  BLOB / K_LM
+  org.apache.xerces.impl.XMLEntityManager                      45   60  0.977    E    5     E     -  BLOB / K_LM
+  org.apache.xerces.dom.DeferredDocumentImpl                   79   24  0.951    E    2     E     -  BLOB / K_LM
+  org.apache.xerces.parsers.AbstractDOMParser                  45   51  0.908    E    3     E     -  BLOB / -
+  org.apache.xerces.parsers.XML11DTDConfiguration              35   60  0.996    -    3     E     -  BLOB / K_LM
+  org.apache.xerces.impl.xs.SchemaGrammar                      50   41  0.988    -    4     E     -  BLOB / K_LM
+  org.apache.xerces.impl.dtd.XMLDTDProcessor                   51   38  0.949    E    3     E     -  BLOB / -
+  org.apache.xerces.impl.xpath.regex.RegexParser               49   39  0.987    E    2     E     -  BLOB / -
+  org.apache.xerces.impl.xpath.regex.RegularExpression         52   33  0.979    -    4     E     -  BLOB / K_LM
+  org.apache.xerces.impl.xs.XMLSchemaLoader                    40   45  0.981    E    7     E     -  BLOB / K_LM
+  org.apache.xerces.parsers.XML11NonValidatingConfiguration    35   50  0.993    -    3     E     -  BLOB / K_LM
+  org.apache.xerces.util.URI                                   58   25  0.948    -    1     E     -  BLOB / -
+  org.apache.xerces.parsers.AbstractSAXParser                  52   30  0.961    E    7     E     -  BLOB / K_LM
+  org.apache.xerces.impl.XMLDocumentFragmentScannerImpl        33   47  0.968    -    4     E     -  BLOB / K_LM
+  org.apache.xerces.jaxp.validation.ValidatorHandlerImpl       54   26  0.968    E    5     E     -  BLOB / K_LM
+  org.apache.xerces.impl.XMLDTDScannerImpl                     43   33  0.942    -    3     E     -  BLOB / K_LM
+
+WMC'si en yuksek 15 sinif:
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.xerces.impl.xpath.regex.RegularExpression          52   839      16     35  0.071    1/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.dv.xs.XSSimpleTypeDecl                 86   666      60     48  0.175    2/575  K_WMC K_FAN K_LM
+  org.apache.xerces.xinclude.XIncludeHandler                   113   470      44     38  0.117    3/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xs.XMLSchemaValidator                  62   431      61    102  0.212    4/575  K_WMC K_FAN K_LM
+  org.apache.xerces.util.URI                                    59   421       1      0  0.200    5/575  K_WMC
+  org.apache.xerces.impl.xs.traversers.XSDHandler               44   381      58     50  0.182    6/575  K_WMC K_FAN K_LM
+  org.apache.xerces.dom.RangeImpl                               55   373       6     15  0.375    7/575  K_WMC
+  org.apache.xerces.dom.CoreDocumentImpl                       126   369      32     43  0.036    8/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.xpath.regex.RegexParser                49   357       5      4  0.205    9/575  K_WMC
+  org.apache.xerces.impl.XMLDTDScannerImpl                      44   354      20     15  0.268   10/575  K_WMC K_FAN K_LM
+  org.apache.xerces.parsers.AbstractDOMParser                   46   341      36     68  0.465   11/575  K_WMC K_FAN
+  org.apache.xerces.impl.dtd.DTDGrammar                         99   325      29     37  0.041   12/575  K_WMC K_FAN K_LM
+  org.apache.xerces.impl.XMLEntityManager                       46   322      31     24  0.159   13/575  K_WMC K_FAN K_LM
+  org.apache.xerces.jaxp.datatype.XMLGregorianCalendarImpl      68   302       3      4  0.114   14/575  K_WMC
+  org.apache.xerces.dom.NodeImpl                                84   289       6     19  0.066   15/575  K_WMC K_LM
+
+CSV yazildi: final-godclass-literatur/sonuclar/xerces-2.7.0.csv

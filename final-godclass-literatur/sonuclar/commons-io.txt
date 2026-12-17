@@ -1,0 +1,50 @@
+=== Commons IO 2.22.0 (LANDFILL: 2 Blob) ===
+Analiz edilen: 428 .class (ust duzey 276, ic/anonim 152) | arayuz 52 | sinif 376 | okunamayan 0
+K_WMC (WMC>=47)                        :  14 sinif (%3,7)
+K_FAN (WMC>=47 ve FANOUT_PROJ>=10)     :   4 sinif (%1,1)
+K_LM  (WMC>=47 ve ATFD>5 ve TCC<1/3)   :   4 sinif (%1,1)
+(bilgi) K_LM_P (ATFD yerine ATFD_PROJ) :   2 sinif (%0,5)
+DECOR Blob kural karti (Moha vd. 2010)  :   4 sinif (%1,1)
+Yalnizca ust duzey siniflar (230)       : K_LM 4 (%1,7) | DECOR 4 (%1,7)
+
+DECOR Blob kural karti ayrintisi:
+  VERY_HIGH (box-plot ust siniri Q3+1.5*IQR): NMD+NAD > 25.5 | LCOM5 > 2.292 (bulaniklik %20: > 1.833)
+  LargeClass 24 | LowCohesion 9 | ControllerClass 10 | MainClass (UNION) 39 | DataClass 12 | Blob 4
+  (varyant) DataClass sarti olmadan (yalniz MainClass)        : 39 sinif
+  (varyant) Yalniz LargeClass (NMD+NAD VERY_HIGH)              : 24 sinif
+  ControllerClass'i tetikleyen kelimeler (sinif sayisi): {drive=1, process=3, system=7}
+  DECOR ile K_LM ortak: 3 | yalniz DECOR: 1 | yalniz K_LM: 1
+
+K_LM adaylari (Lanza-Marinescu kurali):
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.commons.io.FileUtils                              181   350      23     17  0.000    2/376  K_WMC K_FAN K_LM
+  org.apache.commons.io.file.PathUtils                         115   272      24     17  0.007    3/376  K_WMC K_FAN K_LM
+  org.apache.commons.io.input.XmlStreamReader                   27   109       7      7  0.067    5/376  K_WMC K_LM
+  org.apache.commons.io.monitor.FileAlterationObserver          36    58       8      7  0.195   11/376  K_WMC K_LM
+
+DECOR Blob adaylari (NMD+NAD'a gore ilk 25):
+  SINIF                                                       NMD  NAD  LCOM5 KONT  NDC LARGE LOWCH  DECOR / K_LM
+  org.apache.commons.io.FileUtils                             159   18  1.002    -    1     E     -  BLOB / K_LM
+  org.apache.commons.io.input.XmlStreamReader                  25   21  1.010    -    1     E     -  BLOB / K_LM
+  org.apache.commons.io.monitor.FileAlterationObserver         29    5  0.874    -    1     E     -  BLOB / K_LM
+  org.apache.commons.io.build.AbstractOriginSupplier           33    1  0.903    -    1     E     -  BLOB / -
+
+WMC'si en yuksek 15 sinif:
+  SINIF                                                        NOM   WMC FO_PROJ   ATFD    TCC WMC sira  KURAL
+  org.apache.commons.io.IOUtils                                174   386      22      2  0.000    1/376  K_WMC K_FAN
+  org.apache.commons.io.FileUtils                              181   350      23     17  0.000    2/376  K_WMC K_FAN K_LM
+  org.apache.commons.io.file.PathUtils                         115   272      24     17  0.007    3/376  K_WMC K_FAN K_LM
+  org.apache.commons.io.FilenameUtils                           49   235       2      5  0.006    4/376  K_WMC
+  org.apache.commons.io.input.XmlStreamReader                   27   109       7      7  0.067    5/376  K_WMC K_LM
+  org.apache.commons.io.input.UnsynchronizedBufferedReader      15    76       2      0  0.538    6/376  K_WMC
+  org.apache.commons.io.input.ReadAheadInputStream              24    74       3      2  0.404    7/376  K_WMC
+  org.apache.commons.io.input.Tailer                            27    64       9      1  0.059    8/376  K_WMC
+  org.apache.commons.io.FileSystem                              33    63       2      1  0.025    9/376  K_WMC
+  ...ache.commons.io.input.UnsynchronizedBufferedInputStream    11    58       3      0  0.756   10/376  K_WMC
+  org.apache.commons.io.monitor.FileAlterationObserver          36    58       8      7  0.195   11/376  K_WMC K_LM
+  org.apache.commons.io.file.FilesUncheck                       57    57       1      0  0.000   12/376  K_WMC
+  org.apache.commons.io.filefilter.FileFilterUtils              44    52      16      0  0.000   13/376  K_WMC K_FAN
+  org.apache.commons.io.CloseableURLConnection                  48    48       1      0  0.916   14/376  K_WMC
+  org.apache.commons.io.IOCase                                  19    44       1      1  0.171   15/376  -
+
+CSV yazildi: final-godclass-literatur/sonuclar/commons-io.csv
