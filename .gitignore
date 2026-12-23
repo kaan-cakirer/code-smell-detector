@@ -14,3 +14,6 @@ ornekler/buyuk-ornek/commons-lang/
 
 # Kisisel sunum/rapor notlari: repoya girmesin
 SAS/
+
+# Claude Code sohbet gecmislerinin okunabilir kopyalari: kisisel, repoya girmesin
+sohbet-gecmisleri/
