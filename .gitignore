@@ -17,3 +17,6 @@ SAS/
 
 # Claude Code sohbet gecmislerinin okunabilir kopyalari: kisisel, repoya girmesin
 sohbet-gecmisleri/
+
+# API anahtari: ASLA repoya girmesin (.env.example ornek olarak girer)
+.env

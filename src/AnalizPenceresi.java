@@ -21,7 +21,7 @@ import java.util.function.IntPredicate;
  *
  * Analizi komut satiri araciyla ayni motor yapar (MetricsAnalyzer.analizEt); bu sinif yalnizca
  * sonuclari tablolarda gosterir, filtreler ve disa aktarir. Analiz arka planda calistigi icin
- * buyuk projelerde de pencere donmaz.
+ * buyuk projelerde de pencere donmaz. Secilen koku adayini dil modeline AciklamaPenceresi aciklatir.
  *
  * Calistirma:  java -cp lib/asm-9.7.jar:out AnalizPenceresi [klasor | .jar | .class]
  */
@@ -46,6 +46,7 @@ public class AnalizPenceresi extends JFrame {
     final JButton dosyaButonu = new JButton(".jar / .class seç...");
     final JButton disaAktarButonu = new JButton("CSV dışa aktar...");
     final JButton htmlButonu = new JButton("HTML rapor...");
+    final JButton llmButonu = new JButton("LLM ile açıkla...");
     final JLabel yolEtiketi = new JLabel("Henüz analiz yapılmadı. Bir klasör, .jar paketi veya .class dosyası seçin.");
     final JLabel durumEtiketi = new JLabel(" ");
     final JProgressBar ilerleme = new JProgressBar();
@@ -64,6 +65,7 @@ public class AnalizPenceresi extends JFrame {
         add(altPanel(), BorderLayout.SOUTH);
         disaAktarButonu.setEnabled(false);
         htmlButonu.setEnabled(false);
+        llmDurumunuGuncelle();
         setSize(1280, 780);
         setLocationRelativeTo(null);
     }
@@ -77,6 +79,7 @@ public class AnalizPenceresi extends JFrame {
         satir1.add(dosyaButonu);
         satir1.add(disaAktarButonu);
         satir1.add(htmlButonu);
+        satir1.add(llmButonu);
         satir1.add(Box.createHorizontalStrut(12));
         satir1.add(yolEtiketi);
         klasorButonu.addActionListener(e -> sec(JFileChooser.DIRECTORIES_ONLY));
@@ -116,6 +119,7 @@ public class AnalizPenceresi extends JFrame {
         });
         disaAktarButonu.addActionListener(e -> disaAktar());
         htmlButonu.addActionListener(e -> htmlRaporKaydet());
+        llmButonu.addActionListener(e -> llmAcikla());
         disaAktarButonu.setToolTipText("Açık sekmedeki tabloyu Excel için ham veri olarak kaydeder");
         htmlButonu.setToolTipText("Her iki tabloyu tarayıcıda açılan renkli, okunaklı bir rapor olarak kaydeder");
 
@@ -145,7 +149,8 @@ public class AnalizPenceresi extends JFrame {
 
         sekmeler.addTab("Sınıflar", new JScrollPane(sinifTablo));
         sekmeler.addTab("Metotlar", new JScrollPane(metotTablo));
-        sekmeler.addChangeListener(e -> durumuGuncelle());
+        sekmeler.addChangeListener(e -> { durumuGuncelle(); llmDurumunuGuncelle(); });
+        metotTablo.getSelectionModel().addListSelectionListener(e -> llmDurumunuGuncelle());
         return sekmeler;
     }
 
@@ -316,6 +321,30 @@ public class AnalizPenceresi extends JFrame {
     }
 
     JTable aktifTablo() { return sekmeler.getSelectedIndex() == 1 ? metotTablo : sinifTablo; }
+
+    // ------------------------------------------------------------------ LLM aciklamasi
+
+    /** Metotlar sekmesinde secili olan koku adayinin model satiri; aday secili degilse -1. */
+    private int seciliAday() {
+        int gorunen = metotTablo.getSelectedRow();
+        if (sekmeler.getSelectedIndex() != 1 || gorunen < 0 || gorunen >= metotTablo.getRowCount()) return -1;
+        int satir = metotTablo.convertRowIndexToModel(gorunen);
+        return MetotTabloModeli.kokuluMu(metotModel.metot(satir)) ? satir : -1;
+    }
+
+    private void llmDurumunuGuncelle() {
+        boolean aday = seciliAday() >= 0;
+        llmButonu.setEnabled(aday);
+        llmButonu.setToolTipText(aday ? "Seçili koku adayını dil modeline açıklatır (yalnızca adlar ve ölçütler gönderilir)"
+                : "Metotlar sekmesinde pembe bir satır seçin");
+    }
+
+    private void llmAcikla() {
+        int satir = seciliAday();
+        if (satir < 0) return;
+        MetricsAnalyzer.ClassMetric c = metotModel.sahip(satir);
+        new AciklamaPenceresi(this, c, metotModel.metot(satir), sinifModel.fanoutProj(c)).setVisible(true);
+    }
 
     // ------------------------------------------------------------------ disa aktarma
 

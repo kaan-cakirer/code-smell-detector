@@ -40,6 +40,15 @@ java -cp "lib/asm-9.7.jar;out" MetricsAnalyzer ornekler/kucuk-ornek/classes -v
 - **CSV dışa aktar:** Açık sekmedeki tabloyu ekranda göründüğü haliyle (filtre ve sıralama dahil) kaydeder. Dosya `;` ayırıcılı ve UTF-8 BOM'ludur, Türkçe Excel'de doğrudan açılır.
 - **HTML rapor:** İki tabloyu ve özet kartlarını tarayıcıda açılan, renkli ve okunaklı tek bir dosyaya kaydeder (sıralama, arama ve yazdırma destekli). Ayrıntılı anlatım: [SAS/ARAYUZ_KULLANIM_REHBERI.md](SAS/ARAYUZ_KULLANIM_REHBERI.md)
 
+### LLM ile açıklama
+
+Metotlar sekmesinde bir koku adayı seçip **LLM ile açıkla** düğmesine basınca bulgu büyük dil modeline açıklatılır.
+
+- Kokuyu kurallar bulur, model yalnızca açıklar ve düzeltme önerir.
+- Kaynak kod veya bytecode gönderilmez. Gönderilen adlar, ölçütler ve eşikler penceredeki **Modele giden veri** sekmesinde görünür.
+- Kurulum: `.env.example` dosyasını `.env` adıyla kopyalayıp Gemini API anahtarını yazın. `LLM_BASE_URL` ve `LLM_MODEL` ile OpenAI uyumlu başka bir servis de kullanılabilir.
+- Anahtar yoksa araç aynı şekilde çalışır, yalnızca bu düğme açıklama üretemez.
+
 ### Komut satırı seçenekleri
 
 | Seçenek | Açıklama |
@@ -54,7 +63,7 @@ java -cp "lib/asm-9.7.jar;out" MetricsAnalyzer ornekler/kucuk-ornek/classes -v
 
 | Klasör | İçerik |
 |---|---|
-| `src/` | Aracın kaynak kodu. Metrikler `MetricsAnalyzer.java`'da, arayüz `AnalizPenceresi.java`'da, HTML rapor `HtmlRapor.java`'da. |
+| `src/` | Aracın kaynak kodu. Metrikler `MetricsAnalyzer.java`'da, arayüz `AnalizPenceresi.java`'da, HTML rapor `HtmlRapor.java`'da, LLM açıklaması `LlmAciklayici.java`'da. |
 | `lib/` | ASM 9.7 kütüphanesi |
 | `ornekler/` | Analiz edilen örnekler: doğrulama (`kucuk-ornek`), yeni metrikler (`yeni-metrik-ornek`), derleyici tuzakları (`tuzak-ornek`), Apache Commons Lang (`buyuk-ornek`), ilk ön çalışma (`on-calisma`) |
 | `sonuclar/` | Commons Lang ve örneklerin çıktıları |

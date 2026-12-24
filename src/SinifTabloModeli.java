@@ -25,6 +25,8 @@ class SinifTabloModeli extends AbstractTableModel {
 
     MetricsAnalyzer.ClassMetric sinif(int satir) { return siniflar.get(satir); }
 
+    int fanoutProj(MetricsAnalyzer.ClassMetric c) { return fanoutProj[siniflar.indexOf(c)]; }
+
     List<MetricsAnalyzer.ClassMetric> tumSiniflar() { return siniflar; }
 
     /** Sinifta en az bir kurali tetikleyen metot sayisi (esikler degisince yeniden hesaplanir). */
