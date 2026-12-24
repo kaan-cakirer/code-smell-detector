@@ -29,7 +29,7 @@ import java.util.stream.*;
  *
  * Kurallar (arayuzler disarida birakilir):
  *   K_WMC : WMC >= 47                                  (yalniz buyukluk/karmasiklik)
- *   K_FAN : WMC >= 47 ve FANOUT_PROJ >= 10             (arkadasimizin denedigi kural)
+ *   K_FAN : WMC >= 47 ve FANOUT_PROJ >= 10             (ATFD ve TCC yerine FANOUT kullanan kural)
  *   K_LM  : WMC >= 47 ve ATFD > 5 ve TCC < 1/3         (Lanza-Marinescu 2006, PMD GodClassRule)
  *   (bilgi) K_LM_P: K_LM ama ATFD yerine ATFD_PROJ (yalnizca analiz edilen projenin siniflarinin alanlari;
  *           JDK getter'lari, orn. Method.getName(), sayilmaz). FANOUT / FANOUT_PROJ ayriminin benzeri.

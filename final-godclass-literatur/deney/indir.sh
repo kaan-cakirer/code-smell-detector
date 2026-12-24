@@ -2,7 +2,7 @@
 # Makalelerde kullanilan proje surumlerini indirir -> final-godclass-literatur/projeler/
 # Hepsi Apache'nin resmi arsivinden veya Maven Central'dan. Indirilen jar'lar sadece
 # ASM ile OKUNUR, calistirilmaz. projeler/ klasoru git'e eklenmez (.gitignore).
-cd "$(dirname "$0")/../projeler" || exit 1
+mkdir -p "$(dirname "$0")/../projeler" && cd "$(dirname "$0")/../projeler" || exit 1
 set -e
 
 ARSIV=https://archive.apache.org/dist

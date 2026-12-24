@@ -38,7 +38,7 @@ java -cp "lib/asm-9.7.jar;out" MetricsAnalyzer ornekler/kucuk-ornek/classes -v
 - **Eşikler:** Değiştirildiği anda koku etiketleri ve renkler güncellenir.
 - **Ara / Yalnızca koku adayları:** Tabloyu filtreler. Bir sınıfa çift tıklayınca o sınıfın metotları açılır.
 - **CSV dışa aktar:** Açık sekmedeki tabloyu ekranda göründüğü haliyle (filtre ve sıralama dahil) kaydeder. Dosya `;` ayırıcılı ve UTF-8 BOM'ludur, Türkçe Excel'de doğrudan açılır.
-- **HTML rapor:** İki tabloyu ve özet kartlarını tarayıcıda açılan, renkli ve okunaklı tek bir dosyaya kaydeder (sıralama, arama ve yazdırma destekli). Ayrıntılı anlatım: [SAS/ARAYUZ_KULLANIM_REHBERI.md](SAS/ARAYUZ_KULLANIM_REHBERI.md)
+- **HTML rapor:** İki tabloyu ve özet kartlarını tarayıcıda açılan, renkli ve okunaklı tek bir dosyaya kaydeder (sıralama, arama ve yazdırma destekli).
 
 ### LLM ile açıklama
 
@@ -67,5 +67,5 @@ Metotlar sekmesinde bir koku adayı seçip **LLM ile açıkla** düğmesine bas�
 | `lib/` | ASM 9.7 kütüphanesi |
 | `ornekler/` | Analiz edilen örnekler: doğrulama (`kucuk-ornek`), yeni metrikler (`yeni-metrik-ornek`), derleyici tuzakları (`tuzak-ornek`), Apache Commons Lang (`buyuk-ornek`), ilk ön çalışma (`on-calisma`) |
 | `sonuclar/` | Commons Lang ve örneklerin çıktıları |
-| `SAS/` | Raporlar, notlar, arayüz kullanım rehberi ve ekran görüntüleri |
+| `final-godclass-literatur/` | God Class deneyi: ek ölçütler, indirme ve çalıştırma betikleri, sonuçlar |
 | `out/` | Derlenmiş araç (`./derle.sh` yeniden üretir) |
